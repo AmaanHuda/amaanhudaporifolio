@@ -145,6 +145,10 @@
     $('#contact-avail').innerHTML = '&gt; ' + esc(D.contact.availability).replace('internships', '<em>internships</em>');
     $('#contact-mail').textContent = D.contact.email;
     $('#contact-mail').href = 'mailto:' + D.contact.email;
+    // floating WhatsApp button: opens a chat with a friendly pre-filled message
+    const wa = $('#wa'), waNum = String(D.contact.whatsapp || '').replace(/\D/g, '');
+    if (waNum) wa.href = `https://wa.me/${waNum}` + (D.contact.whatsappMessage ? `?text=${encodeURIComponent(D.contact.whatsappMessage)}` : '');
+    else wa.remove();
     if (D.contact.phone) $('#contact-socials').insertAdjacentHTML('beforeend', `<a class="chr" data-chr="Call" href="tel:${esc(D.contact.phone.replace(/[^\d+]/g, ''))}"></a>`);
     const fm = $('#footer-mail');
     fm.dataset.chr = D.contact.email; fm.href = 'mailto:' + D.contact.email;

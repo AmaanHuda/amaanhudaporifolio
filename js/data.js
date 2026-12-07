@@ -11,6 +11,9 @@ window.PORTFOLIO = {
   contact: {
     email: "amaanhuda7@gmail.com",
     phone: "",                                   // e.g. "+91 96195 14072" — left blank so it isn't published by default
+    // floating WhatsApp button: country code + number, digits only (empty string hides the button)
+    whatsapp: "919619514072",
+    whatsappMessage: "Hi Amaan! I came across your portfolio and wanted to get in touch.",
     github: "https://github.com/AmaanHuda",
     linkedin: "https://www.linkedin.com/in/amaan-huda-980967202/",
     website: "https://amaanhudaa.netlify.app/",
