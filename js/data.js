@@ -139,12 +139,12 @@ window.PORTFOLIO = {
       links: [{ label: "Live", url: "https://impactgrouptutions.in/" }]
     },
     {
-      id: "portfolio", name: "Portfolio Website", date: "2026", cover: "assets/covers/portfolio.svg",
-      desc: "A digital space about myself and a passion project, made with plain HTML, CSS and JavaScript. You're looking at its retro-futurist edition.",
-      tags: ["HTML", "CSS", "JavaScript", "GSAP"],
-      points: ["No framework, no build step", "Scroll-driven animation throughout", "Live GitHub telemetry"],
-      links: [{ label: "Live", url: "https://amaanhudaa.netlify.app/" }, { label: "GitHub", url: "https://github.com/AmaanHuda/amaanhudaporifolio" }]
-    }
+      id: "brief-ai", name: "Brief AI", date: "2026", cover: "assets/covers/brief-ai.svg",
+      desc: "An AI powered brochure generator which bsaically scrapes information from a wesbite and creates an AI based brochure for that company. With this project, I further itnend to learn about LLMs and building RAG models in the future.",
+      tags: ["React", "Netlify", "Hostinger"],
+      points: ["Real client project", "Deployed on Netlify and Hostinger", "Live on its own domain"],
+      links: [{ label: "Live", url: "https://amaanhuda.github.io/brief-ai/" }]
+    },
   ],
 
   // LinkedIn posts carousel: short summaries that link to the original posts.
