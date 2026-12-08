@@ -213,7 +213,15 @@
      ------------------------------------------------------------------------ */
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   scrollTo(0, 0);
-  const lenis = new Lenis({ lerp: reduced ? 1 : 0.08, smoothWheel: true });
+  // Phones show/hide the address bar while scrolling, which fires height-only resizes.
+  // Re-measuring every trigger on each of those made pinned sections jump.
+  ScrollTrigger.config({ ignoreMobileResize: true });
+  // Smoothing only for mouse wheels / trackpads; touch keeps the device's native scrolling.
+  // allowNestedScroll lets inner scrollers (carousel, calendar, dialogs) scroll on their own.
+  const lenis = new Lenis({
+    lerp: reduced ? 1 : 0.1, smoothWheel: !reduced, syncTouch: false,
+    wheelMultiplier: 1, touchMultiplier: 1, allowNestedScroll: true
+  });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(t => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
@@ -389,7 +397,8 @@
     if (introDone) return; introDone = true;
     document.body.classList.remove('is-loading');
     const b = $('#boot'); b && b.remove();
-    lenis.start();
+    scrollTo(0, 0);                         // phones can drift during the intro; start the tour from the top
+    lenis.resize(); lenis.start();
     requestAnimationFrame(setupScroll);
   }
 
@@ -466,7 +475,34 @@
     contactScene();
     footerScene();
     railScene();
+    scrollHint();
     ScrollTrigger.refresh();
+    // web fonts can finish loading after this point and change text heights;
+    // re-measure then, or pinned sections start/end in the wrong place
+    if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => ScrollTrigger.refresh());
+    addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
+  }
+
+  /* --- "keep scrolling" hint: hidden while moving, back after a pause --- */
+  function scrollHint() {
+    const el = $('#scroll-hint');
+    if (!el) return;
+    let timer = 0;
+    const canShow = () => {
+      const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+      return y > 40 && y < max - innerHeight * 0.6
+        && !$('#detail').classList.contains('active') && !$('#mail').classList.contains('open');
+    };
+    const wake = (ms = 1300) => {
+      el.classList.remove('show');
+      clearTimeout(timer);
+      timer = setTimeout(() => el.classList.toggle('show', canShow()), ms);
+    };
+    addEventListener('scroll', () => wake(), { passive: true });
+    addEventListener('wheel', () => wake(), { passive: true });
+    addEventListener('touchmove', () => wake(), { passive: true });
+    addEventListener('keydown', e => { if (/^(ArrowDown|ArrowUp|PageDown|PageUp|Space| |Home|End)$/.test(e.key)) wake(); });
+    wake(2600);
   }
 
   /* --- hero → warp jump ------------------------------------------------- */
@@ -500,7 +536,8 @@
       .set({}, {}, 1);
 
     ScrollTrigger.create({
-      trigger: '#scroll-wrap', start: 'top top', end: () => '+=' + innerHeight * 2.2, scrub: 0.6,
+      // phones get a shorter intro (less time where the screen looks "stuck"); must match .scroll-wrap height in CSS
+      trigger: '#scroll-wrap', start: 'top top', end: () => '+=' + innerHeight * (isMobile() ? 1.4 : 2.2), scrub: 0.6,
       animation: tl, invalidateOnRefresh: true,
       onUpdate(self) {
         const p = self.progress;

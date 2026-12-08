@@ -165,7 +165,7 @@
           <div><span>Followers</span><b id="gh-followers">--</b></div>
           <div><span>Longest streak</span><b id="gh-streak">--</b></div>
         </div>
-        <div class="gh-cal-wrap">
+        <div class="gh-cal-wrap" data-lenis-prevent-horizontal>
           <div class="gh-cal" id="gh-cal" role="img" aria-label="GitHub contribution calendar for the last year"></div>
           <div class="gh-legend" aria-hidden="true"><span>Less</span><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>More</span></div>
         </div>
@@ -186,7 +186,7 @@
           <button type="button" class="li-btn" id="li-next" aria-label="Next post">▶▶</button>
         </div>
       </div>
-      <div class="li-track" id="li-track" tabindex="0" aria-roledescription="carousel" aria-label="LinkedIn posts"></div>
+      <div class="li-track" id="li-track" data-lenis-prevent-horizontal tabindex="0" aria-roledescription="carousel" aria-label="LinkedIn posts"></div>
       <div class="li-foot">
         <div class="li-tape" aria-hidden="true"><span id="li-tape-fill"></span></div>
         <a class="chr li-profile" id="li-profile" data-chr="Follow on LinkedIn ↗" target="_blank" rel="noopener noreferrer"></a>
@@ -261,7 +261,7 @@
 
   <div class="page-fade" id="page-fade"></div>
 
-  <section class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="detail-title" aria-hidden="true" inert>
+  <section class="detail" id="detail" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="detail-title" aria-hidden="true" inert>
     <button type="button" class="detail-back chr" id="detail-back" data-chr="← Back" aria-label="Close project"></button>
     <div class="detail-info">
       <p class="detail-ch" id="detail-ch"></p>
@@ -275,7 +275,7 @@
   </section>
 
   <!-- ===== Mail chooser: every email link + the contact form open this ===== -->
-  <div class="mail" id="mail" role="dialog" aria-modal="true" aria-labelledby="mail-title" aria-hidden="true" inert>
+  <div class="mail" id="mail" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="mail-title" aria-hidden="true" inert>
     <div class="mail-scrim" data-mail-close></div>
     <div class="mail-box" id="mail-box">
       <div class="mail-bar"><span>■ CHANNEL SELECT</span><button type="button" class="mail-x" data-mail-close aria-label="Close">✕</button></div>
@@ -292,6 +292,9 @@
       </div>
     </div>
   </div>
+
+  <!-- ===== "Keep scrolling" hint: fades out while scrolling, back after a pause ===== -->
+  <div class="scroll-hint" id="scroll-hint" aria-hidden="true"><span class="sh-dot"></span><span class="sh-text">Keep scrolling</span><span class="sh-chev"><i></i><i></i></span></div>
 
   <!-- ===== Floating WhatsApp button (fixed bottom-right on every section) ===== -->
   <a class="wa" id="wa" target="_blank" rel="noopener noreferrer" aria-label="Chat with Amaan on WhatsApp">
